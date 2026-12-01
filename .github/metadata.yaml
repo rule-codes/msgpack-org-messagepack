@@ -1,0 +1,12 @@
+# .github/metadata.yaml
+description: "Swift implementation of MessagePack (msgpack.org): a pull reader that yields one token at a time, and a value tree written in the smallest format."
+topics:
+  - standards
+  - msgpack
+  - messagepack
+  - serialization
+  - binary
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: standards
