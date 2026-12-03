@@ -1,4 +1,4 @@
-import Msgpack_Org_Messagepack
+import Msgpack_Messagepack
 import Testing
 
 enum `Msgpack.Value Tests` {}
