@@ -1,4 +1,4 @@
-extension Msgpack.Value {
+extension Msgpack.MessagePack.Value {
 
     struct Frame {
 
@@ -6,7 +6,7 @@ extension Msgpack.Value {
 
         var remaining: UInt64
 
-        var elements: [Msgpack.Value]
+        var elements: [Msgpack.MessagePack.Value]
 
         init(kind: Kind, count: UInt64, limit: Int) {
             self.kind = kind
@@ -17,16 +17,16 @@ extension Msgpack.Value {
     }
 }
 
-extension Msgpack.Value.Frame {
+extension Msgpack.MessagePack.Value.Frame {
 
-    var value: Msgpack.Value {
+    var value: Msgpack.MessagePack.Value {
         switch kind {
         case .array:
             return .array(elements)
 
         case .map:
             let pairs = stride(from: 0, to: elements.count, by: 2).map { index in
-                Msgpack.Pair(elements[index], elements[index + 1])
+                Msgpack.MessagePack.Pair(elements[index], elements[index + 1])
             }
             return .map(pairs)
         }

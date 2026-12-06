@@ -1,8 +1,8 @@
 import Byte
 
-extension Msgpack.Extension {
+extension Msgpack.MessagePack.Extension {
 
-    public init(_ timestamp: Msgpack.Timestamp) {
+    public init(_ timestamp: Msgpack.MessagePack.Timestamp) {
         let nanoseconds = UInt64(timestamp.nanoseconds)
         var data: [Byte] = []
         if timestamp.seconds >= 0, timestamp.seconds >> 34 == 0 {
@@ -16,7 +16,7 @@ extension Msgpack.Extension {
             Self.append(nanoseconds, width: 4, to: &data)
             Self.append(UInt64(bitPattern: timestamp.seconds), width: 8, to: &data)
         }
-        self.init(type: Msgpack.Timestamp.type, data: data)
+        self.init(type: Msgpack.MessagePack.Timestamp.type, data: data)
     }
 
     private static func append(_ value: UInt64, width: Int, to data: inout [Byte]) {

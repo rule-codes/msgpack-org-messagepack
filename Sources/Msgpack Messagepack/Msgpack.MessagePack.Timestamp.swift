@@ -1,4 +1,4 @@
-extension Msgpack {
+extension Msgpack.MessagePack {
 
     public struct Timestamp: Sendable, Hashable {
 
@@ -14,7 +14,7 @@ extension Msgpack {
     }
 }
 
-extension Msgpack.Timestamp {
+extension Msgpack.MessagePack.Timestamp {
 
     public static let type: Int8 = -1
 }

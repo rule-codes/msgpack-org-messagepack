@@ -1,6 +1,6 @@
 public import Byte
 
-extension Msgpack {
+extension Msgpack.MessagePack {
 
     public struct Extension: Sendable, Hashable {
 

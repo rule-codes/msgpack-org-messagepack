@@ -1,8 +1,8 @@
-extension Msgpack.Value {
+extension Msgpack.MessagePack.Value {
 
     public enum Error: Swift::Error, Sendable, Hashable {
 
-        case read(Msgpack.Error)
+        case read(Msgpack.MessagePack.Error)
 
         case utf8(offset: Int)
 

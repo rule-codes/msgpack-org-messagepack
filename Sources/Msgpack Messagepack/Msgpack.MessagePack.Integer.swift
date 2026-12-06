@@ -1,4 +1,4 @@
-extension Msgpack {
+extension Msgpack.MessagePack {
 
     public struct Integer: Sendable, Hashable {
 
@@ -8,7 +8,7 @@ extension Msgpack {
     }
 }
 
-extension Msgpack.Integer {
+extension Msgpack.MessagePack.Integer {
 
     public init(_ value: Int64) {
         self.magnitude = value.magnitude
@@ -29,14 +29,14 @@ extension Msgpack.Integer {
     }
 }
 
-extension Msgpack.Integer: ExpressibleByIntegerLiteral {
+extension Msgpack.MessagePack.Integer: ExpressibleByIntegerLiteral {
 
     public init(integerLiteral value: Int64) {
         self.init(value)
     }
 }
 
-extension Msgpack.Integer: CustomStringConvertible {
+extension Msgpack.MessagePack.Integer: CustomStringConvertible {
 
     public var description: String {
         negative ? "-\(magnitude)" : "\(magnitude)"

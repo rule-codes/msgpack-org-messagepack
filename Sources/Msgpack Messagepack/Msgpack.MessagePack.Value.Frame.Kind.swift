@@ -1,4 +1,4 @@
-extension Msgpack.Value.Frame {
+extension Msgpack.MessagePack.Value.Frame {
 
     enum Kind {
 

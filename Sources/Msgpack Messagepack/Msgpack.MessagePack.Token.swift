@@ -1,4 +1,4 @@
-extension Msgpack {
+extension Msgpack.MessagePack {
 
     public enum Token: Sendable, Equatable {
 

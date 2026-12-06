@@ -1,6 +1,6 @@
 public import Byte
 
-extension Msgpack {
+extension Msgpack.MessagePack {
 
     public struct Reader: Sendable {
 
@@ -15,16 +15,16 @@ extension Msgpack {
     }
 }
 
-extension Msgpack.Reader {
+extension Msgpack.MessagePack.Reader {
 
     public var isAtEnd: Bool { offset == bytes.count }
 
-    public mutating func next() throws(Msgpack.Error) -> Msgpack.Token? {
+    public mutating func next() throws(Msgpack.MessagePack.Error) -> Msgpack.MessagePack.Token? {
         let start = offset
         guard start < bytes.count else { return nil }
         let lead = bytes[start].bitPattern
         var cursor = start + 1
-        let token: Msgpack.Token
+        let token: Msgpack.MessagePack.Token
         switch lead {
         case 0x00...0x7f:
             token = .unsigned(UInt64(lead))
@@ -101,7 +101,7 @@ extension Msgpack.Reader {
         return token
     }
 
-    public mutating func skip() throws(Msgpack.Error) {
+    public mutating func skip() throws(Msgpack.MessagePack.Error) {
         var pending: UInt64 = 1
         while pending > 0 {
             guard let token = try next() else { throw .truncated(offset: offset) }
@@ -119,7 +119,7 @@ extension Msgpack.Reader {
         }
     }
 
-    private func integer(_ width: UInt8, _ cursor: inout Int, _ start: Int) throws(Msgpack.Error) -> UInt64 {
+    private func integer(_ width: UInt8, _ cursor: inout Int, _ start: Int) throws(Msgpack.MessagePack.Error) -> UInt64 {
         let count = Int(width)
         guard bytes.count - cursor >= count else { throw .truncated(offset: start) }
         var value: UInt64 = 0
@@ -130,7 +130,7 @@ extension Msgpack.Reader {
         return value
     }
 
-    private func range(_ length: UInt64, _ cursor: inout Int, _ start: Int) throws(Msgpack.Error) -> Range<Int> {
+    private func range(_ length: UInt64, _ cursor: inout Int, _ start: Int) throws(Msgpack.MessagePack.Error) -> Range<Int> {
         guard let count = Int(exactly: length), count <= bytes.count - cursor else {
             throw .truncated(offset: start)
         }

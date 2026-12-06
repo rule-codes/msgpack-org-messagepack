@@ -1,6 +1,6 @@
-extension Msgpack.Timestamp {
+extension Msgpack.MessagePack.Timestamp {
 
-    public init(_ extension: Msgpack.Extension) throws(Error) {
+    public init(_ extension: Msgpack.MessagePack.Extension) throws(Error) {
         guard `extension`.type == Self.type else { throw .type(`extension`.type) }
         let data = `extension`.data
         func integer(_ range: Range<Int>) -> UInt64 {
