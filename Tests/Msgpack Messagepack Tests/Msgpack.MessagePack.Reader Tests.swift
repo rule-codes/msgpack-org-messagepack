@@ -171,7 +171,7 @@ extension `Msgpack.MessagePack.Reader Tests` {
             var whole = Msgpack.MessagePack.Reader(`Msgpack.MessagePack.Reader Tests`.bytes(document))
             try whole.skip()
             #expect(whole.isAtEnd)
-            document.indices.forEach { (length: Int) in
+            for length in document.indices {
                 let prefix = `Msgpack.MessagePack.Reader Tests`.bytes(Array(document[..<length]))
                 var reader = Msgpack.MessagePack.Reader(prefix)
                 do throws(Msgpack.MessagePack.Error) {
