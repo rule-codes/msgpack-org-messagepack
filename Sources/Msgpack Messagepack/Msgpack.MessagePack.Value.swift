@@ -2,7 +2,7 @@ public import Byte
 
 extension Msgpack.MessagePack {
 
-    public indirect enum Value: Sendable {
+    public enum Value: Sendable {
 
         case `nil`
 
